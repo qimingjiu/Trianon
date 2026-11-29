@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Trianon">
+  <title>Trianon · 随身信匣</title>
+  <link rel="icon" type="image/webp" href="./assets/seal.webp">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div id="shell">
+    <header class="mast">
+      <button id="brand" aria-label="Trianon 信匣首页"><img src="./assets/crest.webp" alt=""><span>Trianon</span></button>
+      <button id="connection" class="connection" type="button" title="查看连接"><i></i><span>连接中</span></button>
+    </header>
+    <dialog id="device-settings" aria-labelledby="device-title">
+      <form method="dialog"><h2 id="device-title">这台设备</h2><button class="round" aria-label="关闭">×</button></form>
+      <label id="remember-label"><input id="remember-device" type="checkbox"> 在这台私人设备上记住配对</label>
+      <p id="device-note" role="status"></p>
+      <button id="forget-device" type="button">退出这台设备的配对</button>
+    </dialog>
+    <div id="notice" role="alert" hidden></div>
+    <main id="pages">
+      <section id="inbox" aria-labelledby="inbox-heading">
+        <div class="postcard">
+          <div class="postcard-art" aria-hidden="true"></div>
+          <div class="postcard-copy">
+            <div class="script">Correspondance</div>
+            <h1 id="inbox-heading">随身信匣</h1>
+            <div class="postdate" id="postdate"></div>
+          </div>
+          <img class="seal" src="./assets/seal.webp" alt="">
+        </div>
+        <section id="pairing" class="pairing" hidden>
+          <h2>连接这台电脑</h2>
+          <p id="pair-help">打开电脑生成的配对链接，或在这里粘贴配对密钥。</p>
+          <form id="pair-form"><input id="pair-key" type="password" placeholder="配对链接或密钥" required autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="配对链接或密钥"><button class="primary" type="submit">连接</button></form>
+        </section>
+        <div id="home-content" hidden>
+          <button id="new-letter" class="new-letter" type="button"><span class="letter-symbol" aria-hidden="true"></span><span>写一封新信</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <div class="section-head"><h2>往来信件</h2><span id="letter-count"></span></div>
+          <div id="session-list"></div>
+          <div id="workspace-line" hidden><span>工作目录</span><bdi id="workspace"></bdi></div>
+        </div>
+      </section>
+      <section id="chat" aria-labelledby="chat-heading" hidden>
+        <div class="chat-head"><div><button class="agent-picker" type="button" id="pick-agent"></button><h1 id="chat-heading">新的信笺</h1></div><button class="round" id="chat-new" aria-label="新建会话" title="新建会话">＋</button></div>
+        <div id="thread" tabindex="0" aria-label="会话消息">
+          <div id="messages"></div>
+          <div id="approval" hidden></div>
+        </div>
+        <div id="chat-action-error" class="action-error" role="alert" hidden></div>
+        <form id="composer"><div id="model-choice" hidden><label for="model">模型</label><select id="model"></select></div><label class="sr" for="message">写给助手</label><textarea id="message" rows="2" placeholder="在此落笔…" enterkeyhint="enter"></textarea>
+          <div class="compose-foot"><span id="compose-state" aria-live="polite"></span><button type="button" id="cancel" hidden>停止生成</button><button type="submit" class="primary" id="send">寄出 <span aria-hidden="true">↑</span></button></div>
+        </form>
+      </section>
+      <section id="agents" aria-labelledby="agents-heading" hidden>
+        <div class="page-heading"><div class="script">Le répertoire</div><h1 id="agents-heading">助手名录</h1></div>
+        <section class="remote-shelf" aria-labelledby="remote-heading">
+          <div class="remote-title"><h2 id="remote-heading">已有远控会话</h2><button id="remote-toggle" type="button" class="link-action" aria-expanded="false" aria-controls="remote-form">＋ 添加</button></div>
+          <p class="remote-hint" id="remote-prompt">把电脑终端给出的远控链接收在这里，随时点开接着聊。</p>
+          <div id="remote-list"></div>
+          <form id="remote-form" hidden>
+            <label for="remote-agent">助手</label>
+            <select id="remote-agent"><option value="antigravity">Antigravity</option><option value="kimi">Kimi Code</option><option value="claude">Claude Code</option></select>
+            <label for="remote-title">会话名称</label>
+            <input id="remote-title" type="text" required maxlength="80" placeholder="例如：家里电脑上的项目" autocomplete="off">
+            <label for="remote-url">官方远控链接</label>
+            <input id="remote-url" type="url" inputmode="url" required placeholder="https://…" autocapitalize="none" autocomplete="off" spellcheck="false">
+            <button id="remote-save" type="submit" class="primary">保存链接</button>
+          </form>
+          <p id="remote-result" role="status" aria-live="polite"></p>
+        </section>
+        <div id="agent-list"></div>
+      </section>
+    </main>
+    <nav aria-label="主导航">
+      <button type="button" data-page="inbox" aria-current="page"><span class="nav-icon" aria-hidden="true">✉</span>信匣</button>
+      <button type="button" data-page="chat"><span class="nav-icon chat-icon" aria-hidden="true"></span>会话</button>
+      <button type="button" data-page="agents"><span class="nav-icon agent-icon" aria-hidden="true"></span>助手</button>
+    </nav>
+  </div>
+</body>
+</html>
